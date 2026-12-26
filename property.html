@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Details | StayEasy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <h2>StayEasy</h2>
+    </header>
+   <main class="property-details">
+
+    <h1 id="property-name">Property Name</h1>
+
+    <p id="property-location">Location</p>
+
+    <p id="property-rating">Rating</p>
+
+<div class="property-gallery">
+
+    <img 
+        id="property-image"
+        src=""
+        alt="Holiday property"
+        class="details-image"
+    >
+
+    <div id="thumbnail-container" class="thumbnail-container">
+    </div>
+
+</div>  
+<section class="amenities-section">
+
+    <h2>What this place offers</h2>
+
+    <div id="amenities-container"></div>
+
+</section>
+<section class="property-info">
+
+    <h2>Property Details</h2>
+
+    <div id="property-info-container"></div>
+
+</section>
+    <h2>About this property</h2>
+
+    <p id="property-description">Property description</p>
+
+    <h2 id="property-price">Price</h2>
+    <section class="booking-section">
+
+    <h2>Reserve your stay</h2>
+
+    <p id="booking-price"></p>
+
+    <label>Check-in</label>
+    <input type="date" id="booking-checkin">
+
+    <label>Check-out</label>
+    <input type="date" id="booking-checkout">
+
+    <label>Number of guests</label>
+    <input type="number" id="booking-guests" value="1" min="1">
+
+    <button id="booking-button">Check Availability</button>
+
+<p id="booking-message"></p>
+
+<div id="booking-summary"></div>
+<button id="confirm-booking" hidden>
+    Confirm Booking
+</button>
+
+<p id="confirmation-message"></p>
+
+</section>
+
+    <button onclick="history.back()">Go Back</button>
+
+</main>
+
+<script src="property.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Details | StayEasy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <a href="index.html">StayEasy</a>
+        </div>
+        <div class="nav-right">
+            <a href="index.html">Stays</a>
+            <a href="my-trips.html">My Trips</a>
+        </div>
+    </header>
+
+    <main class="host-page">
+<div id="host-property-details"></div>
+
+<div class="host-form">
+    <h2>Reserve this property</h2>
+
+    <form id="host-booking-form">
+
+        <label>Check-in Date</label>
+        <input type="date" id="host-checkin" required>
+
+        <label>Check-out Date</label>
+        <input type="date" id="host-checkout" required>
+
+        <label>Number of Guests</label>
+        <input type="number" id="host-guests"
+               min="1" max="20" value="1" required>
+
+        <h3 id="host-total">Total: ₹0</h3>
+
+        <button type="submit">Book Now</button>
+
+        <p id="host-booking-message"></p>
+
+    </form>
+</div>
+</main>
+
+<section class="reviews-section">
+
+    <h2>Guest Reviews ⭐</h2>
+
+    <div id="average-rating"></div>
+
+    <div id="reviews-list"></div>
+
+    <hr>
+
+    <h3>Share Your Experience</h3>
+
+    <form id="review-form">
+
+        <label>Your Rating</label>
+
+        <select id="review-rating" required>
+            <option value="">Select Rating</option>
+            <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+            <option value="4">⭐⭐⭐⭐ Very Good</option>
+            <option value="3">⭐⭐⭐ Good</option>
+            <option value="2">⭐⭐ Fair</option>
+            <option value="1">⭐ Poor</option>
+        </select>
+
+        <label>Your Review</label>
+
+        <textarea
+            id="review-text"
+            placeholder="Share your experience..."
+            required>
+        </textarea>
+
+        <button type="submit">Submit Review</button>
+
+        <p id="review-message"></p>
+
+    </form>
+
+</section>
+
+    <script src="host-property.js"></script>
+</body>
+</html>

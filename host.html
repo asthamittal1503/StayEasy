@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Become a Host | StayEasy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <a href="index.html">StayEasy</a>
+        </div>
+
+        <div class="nav-center">
+            <a href="index.html">Stays</a>
+            <a href="experiences.html">Experiences</a>
+        </div>
+
+        <div class="nav-right">
+            <a href="host-dashboard.html" class="active">My Dashboard</a>
+            <a href="my-trips.html">My Trips</a>
+        </div>
+    </header>
+
+    <main class="host-page">
+
+        <h1>Become a StayEasy Host</h1>
+        <p>Share your space with travellers and earn money.</p>
+
+        <div class="host-form">
+
+            <h2>List your property</h2>
+
+            <form id="host-form">
+
+                <label>Property Name</label>
+                <input type="text" id="host-name" placeholder="Enter property name" required>
+
+                <label>Location</label>
+                <input type="text" id="host-location" placeholder="Enter city" required>
+
+                <label>Price per night (₹)</label>
+                <input type="number" id="host-price" placeholder="Enter price" min="1" required>
+
+                <label>Property Type</label>
+                <select id="host-type" required>
+                    <option value="">Select property type</option>
+                    <option>Apartment</option>
+                    <option>Villa</option>
+                    <option>Cabin</option>
+                    <option>Farmhouse</option>
+                </select>
+
+                <label>About your property</label>
+                <textarea id="host-description" placeholder="Describe your property" required></textarea>
+
+                <button type="submit">Submit Property</button>
+
+                <p id="host-message"></p>
+
+            </form>
+        </div>
+
+    </main>
+
+    <script src="host.js"></script>
+
+</body>
+</html>
