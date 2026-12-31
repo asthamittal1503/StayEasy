@@ -1,39 +1,51 @@
 const signupForm = document.querySelector("#signup-form");
+const signupMessage = document.querySelector("#signup-message");
 
-signupForm.addEventListener("submit", function(event) {
+signupForm.addEventListener("submit", async function(event) {
 
-    // Prevent page from refreshing
     event.preventDefault();
 
-    // Get user input
-    const name = document.querySelector("#name").value;
-    const email = document.querySelector("#email").value;
+    const name = document.querySelector("#name").value.trim();
+    const email = document.querySelector("#email").value.trim();
     const password = document.querySelector("#password").value;
 
-    // Check password length
     if (password.length < 6) {
-
-        document.querySelector("#signup-message").textContent =
+        signupMessage.textContent =
             "Password must contain at least 6 characters.";
-
         return;
     }
 
-    // Create user object
-    const user = {
-        name: name,
-        email: email,
-        password: password
-    };
+    signupMessage.textContent = "Creating your account...";
 
-    // Save user information
-    localStorage.setItem("stayEasyUser", JSON.stringify(user));
+    try {
 
-    // Show success message
-    document.querySelector("#signup-message").textContent =
-        "Account created successfully! ❤️";
+        const { data, error } = await supabaseClient.auth.signUp({
+            email: email,
+            password: password,
+            options: {
+                data: {
+                    full_name: name
+                }
+            }
+        });
 
-    // Clear form
-    signupForm.reset();
+        if (error) {
+            throw error;
+        }
+
+        signupMessage.textContent =
+            data.session
+                ? "Account created successfully! You can now log in."
+                : "Account created! Please verify your email before logging in.";
+
+        signupForm.reset();
+
+    } catch (error) {
+
+        console.error("Signup error:", error);
+
+        signupMessage.textContent = error.message;
+
+    }
 
 });

@@ -9,6 +9,7 @@
 
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
 <header class="navbar">
@@ -26,22 +27,29 @@
         <a href="host.html">Become a host</a>
         <a href="my-trips.html">My Trips</a>
         <a href="host-reviews.html">Guest Reviews</a>
-    </div>
-    
-    <div id="user-area"></div>
-</header>
-      
-    <section class="search-section">
 
-        <div class="search-container">
+        <a href="profile.html" class="profile-nav-link" title="My Profile">
+            👤 Profile
+        </a>
+    </div>
+
+    <div id="user-area"></div>
+
+</header>
+
+<!-- SEARCH SECTION -->
+
+<section class="search-section">
+
+    <div class="search-container">
 
         <div class="search-item">
             <strong>Where</strong>
             <input
-            type="text"
-            id="destination"
-            placeholder="Search destinations"
-            ></div>
+                type="text"
+                id="destination"
+                placeholder="Search destinations">
+        </div>
 
         <div class="search-item">
             <strong>Check in</strong>
@@ -57,29 +65,32 @@
             <strong>Who</strong>
 
             <div class="guest-controls">
-            <button type="button" id="minus">−</button>
+                <button type="button" id="minus">−</button>
 
-            <span id="guest-count">1</span>
+                <span id="guest-count">1</span>
 
-            <button type="button"id="plus">+</button>
+                <button type="button" id="plus">+</button>
             </div>
-            </div>
-
-            <button class="search-btn" aria-label="Search">
-                🔍
-            </button>
-
         </div>
-        <p id="search-message"></p>
-    </section>
+
+        <button class="search-btn" aria-label="Search">
+            🔍
+        </button>
+
+    </div>
+
+    <p id="search-message"></p>
+
+</section>
 
 <section class="categories">
-    <div class="category" data-category="all">
+
+    <div class="category active" data-category="all">
         <span>🏠</span>
         <p>All stays</p>
     </div>
 
-    <div class="category active" data-category="beachfront">
+    <div class="category" data-category="beachfront">
         <span>🏖️</span>
         <p>Beachfront</p>
     </div>
@@ -112,6 +123,7 @@
 </section>
 
 <div class="sort-container">
+
     <label for="sort-properties">Sort by:</label>
 
     <select id="sort-properties">
@@ -120,178 +132,20 @@
         <option value="high-low">Price: High to Low</option>
         <option value="rating">Highest Rated</option>
     </select>
+
 </div>
 
 <section class="listings">
 
     <h2>Explore stays</h2>
 
-    <div class="property-container">
-
-        <div class="property-card" data-location="goa"data-id="goa" data-category="beachfront">
-
-            <div class="property-image">
-                <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=600"
-                alt="Luxury villa">
-
-                <span class="heart">♡</span>
-            </div>
-
-            <div class="property-info">
-                <div class="property-heading">
-                    <strong>Goa, India</strong>
-                    <span>★ 4.92</span>
-                </div>
-
-                <p>Beachfront villa</p>
-                <p>12–17 Dec</p>
-
-                <p class="price">
-                    ₹8,500 <span>night</span>
-                </p>
-            </div>
-
-        </div>
-
-        <div class="property-card" data-location="manali"data-id="manali" data-category="mountains">
-
-            <div class="property-image">
-                <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=600"
-                alt="Mountain cabin">
-
-                <span class="heart">♡</span>
-            </div>
-
-            <div class="property-info">
-                <div class="property-heading">
-                    <strong>Manali, India</strong>
-                    <span>★ 4.85</span>
-                </div>
-
-                <p>Mountain cabin</p>
-                <p>15–20 Dec</p>
-
-                <p class="price">
-                    ₹5,200 <span>night</span>
-                </p>
-            </div>
-
-        </div>
-
-        <div class="property-card" data-location="jaipur"data-id="jaipur" data-category="rooms">
-
-            <div class="property-image">
-                <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600"
-                alt="Modern luxury house">
-
-                <span class="heart">♡</span>
-            </div>
-
-            <div class="property-info">
-                <div class="property-heading">
-                    <strong>Jaipur, India</strong>
-                    <span>★ 4.96</span>
-                </div>
-
-                <p>Luxury private villa</p>
-                <p>18–23 Dec</p>
-
-                <p class="price">
-                    ₹7,000 <span>night</span>
-                </p>
-            </div>
-
-        </div>
-
-        <div class="property-card" data-location="shimla" data-id="shimla" data-category="views">
-
-            <div class="property-image">
-                <img src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?w=600"
-                alt="Beautiful forest house">
-
-                <span class="heart">♡</span>
-            </div>
-
-            <div class="property-info">
-                <div class="property-heading">
-                    <strong>Shimla, India</strong>
-                    <span>★ 4.89</span>
-                </div>
-
-                <p>Forest retreat</p>
-                <p>20–25 Dec</p>
-
-                <p class="price">
-                    ₹4,800 <span>night</span>
-                </p>
-            </div>
-
-        </div>
-
-    </div>
-
-<div class="property-card"
-     data-location="rishikesh"
-     data-id="cabin"
-     data-category="cabins">
-
-    <div class="property-image">
-        <img src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?w=600"
-             alt="Wooden cabin">
-
-        <span class="heart">♡</span>
-    </div>
-
-    <div class="property-info">
-        <div class="property-heading">
-            <strong>Rishikesh, India</strong>
-            <span>★ 4.90</span>
-        </div>
-
-        <p>Cozy wooden cabin</p>
-        <p>12–17 Dec</p>
-
-        <p class="price">
-            ₹3,800 <span>night</span>
-        </p>
-    </div>
-</div>
-
-<div class="property-card"
-     data-location="kasol"
-     data-id="camping"
-     data-category="camping">
-
-    <div class="property-image">
-        <img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=600"
-             alt="Mountain camping">
-
-        <span class="heart">♡</span>
-    </div>
-
-    <div class="property-info">
-        <div class="property-heading">
-            <strong>Kasol, India</strong>
-            <span>★ 4.88</span>
-        </div>
-
-        <p>Mountain camping escape</p>
-        <p>15–20 Dec</p>
-
-        <p class="price">
-            ₹2,500 <span>night</span>
-        </p>
-    </div>
-</div>
+    <div id="backend-properties" class="property-container"></div>
 
 </section>
+
 <script src="script.js"></script>
-
-<section class="backend-section">
-    <h2>Explore Backend Properties</h2>
-    <div id="backend-properties"></div>
-</section>
 
 </body>
 
 </html>
+

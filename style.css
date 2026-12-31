@@ -1,8 +1,3 @@
-
-/* =================================
-   1. GENERAL STYLING
-================================= */
-
 * {
     box-sizing: border-box;
 }
@@ -14,11 +9,6 @@ body {
     color: #222222;
     font-family: Arial, Helvetica, sans-serif;
 }
-
-
-/* =================================
-   2. NAVIGATION BAR
-================================= */
 
 .navbar {
     display: flex;
@@ -1073,4 +1063,1325 @@ button {
 
 .backend-property-card p {
     margin: 8px 0;
+}
+
+/* =================================
+   MY TRIPS PAGE
+================================= */
+
+.trips-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px 30px;
+}
+
+.trips-container h1 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.trips-container > p {
+    color: #717171;
+    margin-bottom: 30px;
+}
+
+/* BOOKING CARDS */
+
+.booking-card {
+    padding: 25px;
+    margin: 22px 0;
+    border: 1px solid #eeeeee;
+    border-radius: 15px;
+    background: white;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+    transition: 0.3s;
+}
+
+.booking-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10);
+}
+
+.booking-card h3 {
+    color: #222222;
+    font-size: 21px;
+    margin-top: 0;
+}
+
+.booking-card p {
+    color: #717171;
+    margin: 12px 0;
+}
+
+.booking-card h4 {
+    color: #222222;
+    font-size: 18px;
+}
+
+.booking-card button {
+    background: #FF385C;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.booking-card button:hover {
+    background: #E31C5F;
+}
+
+/* MY TRIPS RESPONSIVE */
+
+@media (max-width: 600px) {
+    .trips-container {
+        padding: 15px;
+    }
+
+    .booking-card {
+        padding: 18px;
+    }
+}
+
+/* FIX: PROPERTY FAVOURITE HEART */
+
+.property-image {
+    position: relative;
+}
+
+.property-image .heart {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    font-size: 30px;
+    line-height: 1;
+
+    color: white;
+    background: rgba(0, 0, 0, 0.25);
+
+    border-radius: 50%;
+    text-shadow: 0 1px 4px black;
+
+    cursor: pointer;
+}
+/* PROPERTY CARD HEART FIX */
+
+.property-image {
+    position: relative;
+    overflow: hidden;
+}
+
+.property-image .heart {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    color: #333;
+    font-size: 27px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.property-image .heart.liked {
+    color: #ff385c;
+}
+
+
+/* =====================================
+   STAYEASY PROPERTY PAGE - LAYOUT FIX
+===================================== */
+
+body:has(#property-image) {
+    overflow-x: hidden;
+}
+
+#property-image {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+#thumbnail-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.gallery-thumbnail {
+    width: 120px;
+    height: 85px;
+    object-fit: cover;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#amenities-container,
+#property-info-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#amenities-container p,
+#property-info-container p {
+    min-width: 0;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 15px;
+    border: 1px solid #dddddd;
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+
+#property-description {
+    line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+    #amenities-container,
+    #property-info-container {
+        grid-template-columns: 1fr;
+    }
+
+    #property-image {
+        height: 260px;
+    }
+}
+
+/* =========================================
+   STAYEASY - PROPERTY DETAILS PAGE DESIGN
+========================================= */
+
+/* Property page header */
+.header {
+    padding: 22px 6%;
+    border-bottom: 1px solid #eeeeee;
+    background: white;
+}
+
+.header h2 {
+    margin: 0;
+    color: #FF385C;
+    font-size: 27px;
+}
+
+/* Main page layout */
+.property-details {
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 0 25px 50px;
+}
+
+.property-details h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.property-details > p {
+    color: #717171;
+    line-height: 1.7;
+}
+
+/* Property gallery */
+.property-gallery {
+    margin-top: 25px;
+}
+
+#property-image {
+    width: 100%;
+    height: 460px;
+    object-fit: cover;
+    border-radius: 18px;
+    display: block;
+}
+
+#thumbnail-container {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 12px 0;
+}
+
+.gallery-thumbnail {
+    width: 125px;
+    height: 90px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    object-fit: cover;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.gallery-thumbnail:hover {
+    opacity: 0.75;
+}
+
+/* Section styling */
+.property-details > section {
+    margin-top: 35px;
+    padding: 28px 0;
+    border-top: 1px solid #eeeeee;
+}
+
+.property-details section h2 {
+    font-size: 23px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+/* Amenities */
+#amenities-container,
+#property-info-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+#amenities-container p,
+#property-info-container p {
+    margin: 0;
+    padding: 17px;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    background: #ffffff;
+    font-size: 15px;
+}
+
+/* Description */
+#property-description {
+    line-height: 1.8;
+    color: #555555;
+    max-width: 850px;
+}
+
+/* =========================================
+   REVIEWS SECTION
+========================================= */
+
+.property-details .reviews-section {
+    margin-top: 35px;
+    padding: 30px;
+    background: #fffafa;
+    border: 1px solid #eeeeee;
+    border-radius: 18px;
+}
+
+#reviews-average {
+    display: inline-block;
+    padding: 10px 16px;
+    margin: 5px 0 20px;
+    background: white;
+    border: 1px solid #eeeeee;
+    border-radius: 10px;
+    color: #FF385C;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+#reviews-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+#reviews-list .review-card {
+    margin: 0;
+    padding: 20px;
+    background: white;
+    border: 1px solid #eeeeee;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+#reviews-list .review-card h4 {
+    margin: 0 0 10px;
+    font-size: 17px;
+}
+
+#reviews-list .review-card p {
+    color: #555555;
+    line-height: 1.6;
+}
+
+/* Review form */
+#review-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 600px;
+    margin-top: 25px;
+}
+
+#review-form label {
+    margin-top: 10px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+#review-form input,
+#review-form select,
+#review-form textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dddddd;
+    border-radius: 10px;
+    background: white;
+    font: inherit;
+}
+
+#review-form textarea {
+    min-height: 120px;
+}
+
+#review-form input:focus,
+#review-form select:focus,
+#review-form textarea:focus {
+    outline: none;
+    border-color: #FF385C;
+}
+
+#review-form button {
+    padding: 14px;
+    margin-top: 12px;
+    background: #FF385C;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#review-form button:hover {
+    background: #e31c5f;
+}
+
+#review-message {
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+/* =========================================
+   BOOKING SECTION
+========================================= */
+
+.property-details .booking-section {
+    max-width: 600px;
+    padding: 28px;
+    border: 1px solid #dddddd;
+    border-radius: 18px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+    background: white;
+}
+
+#booking-price {
+    font-size: 20px;
+    font-weight: bold;
+    color: #222222;
+}
+
+.booking-section label {
+    display: block;
+    margin-top: 18px;
+    font-weight: 600;
+}
+
+#booking-summary {
+    line-height: 1.8;
+}
+
+/* Go back button */
+.property-details > button {
+    margin-top: 30px;
+    padding: 13px 25px;
+    border: 1px solid #dddddd;
+    border-radius: 10px;
+    background: white;
+    color: #222222;
+    cursor: pointer;
+}
+
+.property-details > button:hover {
+    background: #f7f7f7;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 650px) {
+
+    .property-details {
+        margin-top: 20px;
+        padding: 0 16px 35px;
+    }
+
+    .property-details h1 {
+        font-size: 24px;
+    }
+
+    #property-image {
+        height: 270px;
+    }
+
+    #amenities-container,
+    #property-info-container,
+    #reviews-list {
+        grid-template-columns: 1fr;
+    }
+
+    .property-details .reviews-section {
+        padding: 18px;
+    }
+
+    .property-details .booking-section {
+        padding: 20px;
+    }
+}
+/* =================================
+   IMPROVED GUEST REVIEWS SECTION
+================================= */
+
+.property-details .reviews-section {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 30px;
+    background: #fffafa;
+    border: 1px solid #eeeeee;
+    border-radius: 18px;
+}
+
+.property-details .reviews-section h2 {
+    font-size: 24px;
+    margin-bottom: 22px;
+    color: #222;
+}
+
+.property-details #reviews-average {
+    display: inline-block;
+    padding: 12px 18px;
+    margin-bottom: 20px;
+    background: white;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    color: #e84c70;
+    font-weight: bold;
+}
+
+/* Review cards */
+
+.property-details #reviews-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 18px;
+}
+
+.property-details .review-card {
+    width: 100%;
+    max-width: 100%;
+    padding: 22px;
+    background: white;
+    border: 1px solid #eeeeee;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.property-details .review-card h3 {
+    margin: 0 0 15px;
+    font-size: 16px;
+}
+
+.property-details .review-card p {
+    color: #555;
+    line-height: 1.6;
+}
+
+/* Write a Review */
+
+.property-details #review-form {
+    max-width: 550px;
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.property-details #review-form input,
+.property-details #review-form select,
+.property-details #review-form textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dddddd;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+}
+
+.property-details #review-form input:focus,
+.property-details #review-form select:focus,
+.property-details #review-form textarea:focus {
+    border-color: #ff385c;
+}
+
+.property-details #review-form button {
+    padding: 14px;
+    background: #ff385c;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.property-details #review-form button:hover {
+    background: #e31c5f;
+}
+
+.property-details #review-message {
+    margin-top: 12px;
+    font-weight: 500;
+}
+
+@media (max-width: 600px) {
+    .property-details .reviews-section {
+        margin: 30px 12px;
+        padding: 20px;
+    }
+
+    .property-details #reviews-list {
+        grid-template-columns: 1fr;
+    }
+}
+/* GUEST REVIEWS - DIRECT STYLING */
+
+.reviews-section {
+    width: 100% !important;
+    max-width: 900px !important;
+    margin: 40px auto !important;
+    padding: 30px !important;
+    background: #fffafa !important;
+    border: 1px solid #eeeeee !important;
+    border-radius: 18px !important;
+}
+
+.reviews-section h2 {
+    font-size: 24px !important;
+    margin-bottom: 20px !important;
+}
+
+#reviews-average {
+    display: inline-block !important;
+    padding: 12px 18px !important;
+    margin-bottom: 20px !important;
+    background: white !important;
+    border-radius: 10px !important;
+}
+
+#reviews-list {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) !important;
+    gap: 20px !important;
+}
+
+.review-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 22px !important;
+    background: white !important;
+    border: 1px solid #eeeeee !important;
+    border-radius: 15px !important;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05) !important;
+}
+
+#review-form {
+    max-width: 550px !important;
+    margin-top: 25px !important;
+}
+
+#review-form button {
+    background: #ff385c !important;
+    color: white !important;
+    padding: 13px !important;
+    border: none !important;
+    border-radius: 10px !important;
+    cursor: pointer !important;
+}
+/* =====================================
+   STAYEASY - GUEST REVIEWS DESIGN
+===================================== */
+
+.reviews-section {
+    width: 100%;
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 35px;
+    background: #fffafa;
+    border: 1px solid #eeeeee;
+    border-radius: 18px;
+}
+
+.reviews-section h2 {
+    font-size: 25px;
+    margin-bottom: 22px;
+    color: #222;
+}
+
+.reviews-section h3 {
+    font-size: 20px;
+    margin: 30px 0 18px;
+}
+
+#reviews-average {
+    display: inline-block;
+    padding: 12px 18px;
+    margin-bottom: 20px;
+    color: #e84c70;
+    background: white;
+    border: 1px solid #eeeeee;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+/* Review cards layout */
+
+#reviews-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.review-card {
+    padding: 22px;
+    background: white;
+    border: 1px solid #eeeeee;
+    border-radius: 16px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.review-card h3 {
+    margin: 0 0 12px !important;
+    font-size: 16px !important;
+}
+
+.review-card p {
+    margin: 12px 0;
+    color: #555;
+    line-height: 1.6;
+}
+
+/* Review form */
+
+#review-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 550px;
+    margin-top: 20px;
+}
+
+#review-form label {
+    font-weight: 600;
+    color: #333;
+}
+
+#review-form input,
+#review-form select,
+#review-form textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+}
+
+#review-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+#review-form button {
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #ff385c;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#review-form button:hover {
+    background: #e31c5f;
+}
+
+#review-message {
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 600px) {
+    .reviews-section {
+        padding: 20px;
+        margin: 30px auto;
+    }
+
+    #reviews-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================
+   STAYEASY - PROPERTY DETAILS REDESIGN
+========================================== */
+
+.header {
+    height: 75px;
+    display: flex;
+    align-items: center;
+    padding: 0 7%;
+    border-bottom: 1px solid #eeeeee;
+    background: white;
+}
+
+.header h2 {
+    color: #ff385c;
+    font-size: 27px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.property-details {
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 0 25px;
+}
+
+#property-name {
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: #222;
+}
+
+#property-location {
+    color: #666;
+    margin-bottom: 8px;
+}
+
+#property-rating {
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+/* PROPERTY GALLERY */
+
+.property-gallery {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 15px;
+    margin: 25px 0 40px;
+    align-items: stretch;
+}
+
+#property-image {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+.thumbnail-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.thumbnail-container img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+/* PROPERTY SECTIONS */
+
+.amenities-section,
+.property-details > .property-info,
+.property-details > h2,
+.property-details > #property-description {
+    margin-top: 35px;
+}
+
+.amenities-section h2,
+.property-info h2 {
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+#amenities-container,
+#property-info-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+#amenities-container > *,
+#property-info-container > * {
+    padding: 17px;
+    background: #fafafa;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+}
+
+#property-description {
+    max-width: 850px;
+    color: #555;
+    line-height: 1.8;
+}
+
+/* BOOKING SECTION */
+
+.booking-section {
+    max-width: 500px;
+    margin: 45px auto;
+    padding: 28px;
+    border: 1px solid #e5e5e5;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+    background: white;
+}
+
+.booking-section h2 {
+    margin-top: 0;
+}
+
+.booking-section input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 18px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+}
+
+.booking-section button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    background: #ff385c;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 700px) {
+    .property-details {
+        padding: 0 15px;
+        margin-top: 20px;
+    }
+
+    #property-name {
+        font-size: 25px;
+    }
+
+    .property-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    #property-image {
+        height: 280px;
+    }
+
+    .thumbnail-container img {
+        height: 120px;
+    }
+
+    #amenities-container,
+    #property-info-container {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-section {
+        padding: 20px;
+    }
+}
+/* INTERACTIVE PROPERTY GALLERY */
+
+#property-image {
+    transition: opacity 0.2s ease;
+}
+
+.gallery-thumbnail {
+    border: 3px solid transparent;
+    transition: 0.2s ease;
+}
+
+.gallery-thumbnail:hover {
+    transform: scale(1.03);
+}
+
+.gallery-thumbnail.active-thumbnail {
+    border-color: #ff385c;
+    opacity: 0.85;
+}
+
+
+/* =====================================
+   FULL SCREEN PHOTO VIEWER
+===================================== */
+
+.photo-viewer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.95);
+    align-items: center;
+    justify-content: center;
+    padding: 60px;
+}
+
+.photo-viewer.active {
+    display: flex;
+}
+
+#viewer-image {
+    max-width: 85%;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.close-viewer {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 42px;
+    cursor: pointer;
+}
+
+.photo-navigation {
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 35px;
+    cursor: pointer;
+    padding: 15px;
+}
+
+.photo-navigation:hover,
+.close-viewer:hover {
+    color: #ff385c;
+}
+
+#photo-counter {
+    position: absolute;
+    bottom: 15px;
+    color: white;
+    font-size: 15px;
+}
+
+@media (max-width: 600px) {
+    .photo-viewer {
+        padding: 15px;
+    }
+
+    #viewer-image {
+        max-width: 75%;
+    }
+
+    .photo-navigation {
+        font-size: 24px;
+        padding: 5px;
+    }
+}
+
+/* =================================
+   AVAILABILITY CALENDAR
+================================= */
+
+.availability-calendar {
+    max-width: 650px;
+    margin: 35px 0;
+    padding: 25px;
+    border: 1px solid #eeeeee;
+    border-radius: 16px;
+    background: white;
+}
+
+.availability-calendar h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.calendar-legend {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    color: #555;
+    font-size: 14px;
+}
+
+.available-dot,
+.booked-dot {
+    width: 12px;
+    height: 12px;
+    display: inline-block;
+    border-radius: 50%;
+}
+
+.available-dot {
+    background: #2eaa70;
+}
+
+.booked-dot {
+    background: #e85b5b;
+    margin-left: 12px;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 25px 0;
+}
+
+.calendar-header h3 {
+    margin: 0;
+    font-size: 19px;
+}
+
+.calendar-header button {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    background: white;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.calendar-header button:hover {
+    background: #f5f5f5;
+}
+
+.calendar-weekdays,
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    text-align: center;
+}
+
+.calendar-weekdays span {
+    font-weight: bold;
+    color: #555;
+    padding: 10px 0;
+    font-size: 13px;
+}
+
+.calendar-days button {
+    min-height: 42px;
+    border: none;
+    border-radius: 10px;
+    background: #e8f7ef;
+    color: #167747;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.calendar-days button.booked {
+    background: #fde8e8;
+    color: #c03939;
+    cursor: not-allowed;
+}
+
+.calendar-days button.past {
+    background: #f1f1f1;
+    color: #aaa;
+    cursor: not-allowed;
+}
+
+.calendar-days button:disabled {
+    opacity: 1;
+}
+
+.calendar-days button:not(:disabled):hover {
+    outline: 2px solid #222;
+}
+
+.calendar-days button.empty {
+    visibility: hidden;
+}
+
+#calendar-message {
+    margin-top: 18px;
+    color: #555;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .availability-calendar {
+        padding: 15px;
+    }
+
+    .calendar-weekdays,
+    .calendar-days {
+        gap: 4px;
+    }
+
+    .calendar-days button {
+        min-height: 36px;
+        font-size: 12px;
+    }
+}
+/* SELECTED BOOKING DATES */
+
+.calendar-days button.selected-date {
+    background: #222 !important;
+    color: white !important;
+    font-weight: bold;
+    border-radius: 50%;
+}
+
+.calendar-days button.selected-range {
+    background: #dcefe5;
+    color: #167747;
+    border-radius: 8px;
+}
+
+/* =================================
+   PROFILE PAGE
+================================= */
+
+.profile-container {
+    max-width: 650px;
+    margin: 60px auto;
+    padding: 20px;
+}
+
+.profile-container h2 {
+    text-align: center;
+    color: #ff385c;
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+.profile-card {
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.profile-card p {
+    margin-bottom: 20px;
+    font-size: 16px;
+    color: #444;
+}
+
+.profile-card label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.profile-card input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+}
+
+.profile-card button {
+    background: #ff385c;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    margin: 5px 5px 5px 0;
+}
+
+.profile-card button:hover {
+    background: #e31c5f;
+}
+
+#profile-message {
+    color: #16803c;
+    margin-top: 15px;
+}
+
+#logout-button {
+    background: #333;
+}
+
+#logout-button:hover {
+    background: #555;
+}
+
+@media (max-width: 600px) {
+    .profile-container {
+        margin: 25px auto;
+        padding: 15px;
+    }
+
+    .profile-card {
+        padding: 22px;
+    }
+}
+
+.profile-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    padding: 10px 14px;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+.profile-nav-link:hover {
+    background: #ffe5eb;
+    color: #ff385c;
 }

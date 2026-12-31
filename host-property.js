@@ -1,314 +1,358 @@
+const API_URL = "http://localhost:5000/api";
 
 const params = new URLSearchParams(window.location.search);
-const propertyId = Number(params.get("id"));
+const propertyId = params.get("id");
 
-const properties = JSON.parse(
-    localStorage.getItem("stayEasyHostProperties")
-) || [];
+const detailsContainer = document.querySelector("#host-property-details");
 
-const property = properties.find(function(item) {
-    return item.id === propertyId;
-});
+const bookingForm = document.querySelector("#host-booking-form");
+const checkinInput = document.querySelector("#host-checkin");
+const checkoutInput = document.querySelector("#host-checkout");
+const guestsInput = document.querySelector("#host-guests");
+const totalElement = document.querySelector("#host-total");
+const bookingMessage = document.querySelector("#host-booking-message");
 
-const container = document.querySelector("#host-property-details");
+const reviewForm = document.querySelector("#review-form");
+const reviewsList = document.querySelector("#reviews-list");
+const averageRating = document.querySelector("#average-rating");
+const reviewMessage = document.querySelector("#review-message");
 
-if (!property) {
+let currentProperty = null;
 
-    container.innerHTML = "<h2>Property not found!</h2>";
+// Today's date for booking
+const today = new Date().toISOString().split("T")[0];
 
-} else {
-    container.innerHTML = `
-        <h1>${property.name}</h1>
-        <h3>📍 ${property.location}</h3>
-        <h2>₹${property.price.toLocaleString("en-IN")} per night</h2>
-        <p>Property Type: ${property.type}</p>
-        <p>${property.description}</p>
-    `;
-
-    const form = document.querySelector("#host-booking-form");
-    const checkin = document.querySelector("#host-checkin");
-    const checkout = document.querySelector("#host-checkout");
-    const guests = document.querySelector("#host-guests");
-    const total = document.querySelector("#host-total");
-    const message = document.querySelector("#host-booking-message");
-    const today = new Date();
-
-    const todayString = today.getFullYear() + "-" +
-        String(today.getMonth() + 1).padStart(2, "0") + "-" +
-        String(today.getDate()).padStart(2, "0");
-
-    checkin.min = todayString;
-    checkout.min = todayString;
+if (checkinInput) checkinInput.min = today;
+if (checkoutInput) checkoutInput.min = today;
 
 
-    function calculateTotal() {
+// =====================================
+// 1. LOAD PROPERTY DETAILS
+// =====================================
 
-        const start = new Date(checkin.value + "T00:00:00");
-        const end = new Date(checkout.value + "T00:00:00");
-
-        if (!checkin.value || !checkout.value || end <= start) {
-            total.textContent = "Total: ₹0";
-            return;
-        }
-
-        const nights = (end - start) / (1000 * 60 * 60 * 24);
-
-        total.textContent = "Total: ₹" +
-            (nights * property.price).toLocaleString("en-IN");
+async function loadProperty() {
+    if (!propertyId) {
+        detailsContainer.textContent = "Property ID is missing.";
+        return;
     }
 
+    try {
+        detailsContainer.textContent = "Loading property...";
 
-    checkin.addEventListener("change", function() {
+        const response = await fetch(
+            `${API_URL}/properties/${propertyId}`
+        );
 
-        checkout.min = checkin.value || todayString;
+        const property = await response.json();
 
-        if (checkout.value && checkout.value <= checkin.value) {
-            checkout.value = "";
+        if (!response.ok) {
+            throw new Error(property.error || "Property not found.");
         }
 
-        calculateTotal();
+        currentProperty = property;
 
+        detailsContainer.innerHTML = "";
+
+        const heading = document.createElement("h1");
+        heading.textContent = property.name;
+
+        const location = document.createElement("p");
+        location.textContent = "📍 " + property.location;
+
+        const price = document.createElement("h3");
+        price.textContent =
+            "₹" + Number(property.price).toLocaleString("en-IN") +
+            " per night";
+
+        const description = document.createElement("p");
+        description.textContent =
+            property.description || "No description available.";
+
+        const type = document.createElement("p");
+        type.textContent = "Property type: " + (property.type || "Not specified");
+
+        const image = document.createElement("img");
+        image.src = property.image_url || "";
+        image.alt = property.name;
+        image.style.width = "100%";
+        image.style.maxWidth = "700px";
+        image.style.borderRadius = "12px";
+
+        detailsContainer.append(
+            heading,
+            location,
+            price,
+            description,
+            type
+        );
+
+        if (property.image_url) {
+            detailsContainer.appendChild(image);
+        }
+
+        updateTotal();
+
+    } catch (error) {
+        console.error("Property loading error:", error);
+        detailsContainer.textContent =
+            "Unable to load property: " + error.message;
+    }
+}
+
+
+// =====================================
+// 2. CALCULATE BOOKING TOTAL
+// =====================================
+
+function updateTotal() {
+    if (!currentProperty || !checkinInput || !checkoutInput) {
+        return;
+    }
+
+    const checkin = new Date(checkinInput.value);
+    const checkout = new Date(checkoutInput.value);
+
+    if (
+        !checkinInput.value ||
+        !checkoutInput.value ||
+        checkout <= checkin
+    ) {
+        totalElement.textContent = "Select valid dates";
+        return;
+    }
+
+    const millisecondsPerDay = 1000 * 60 * 60 * 24;
+
+    const nights = Math.round(
+        (checkout - checkin) / millisecondsPerDay
+    );
+
+    const total = nights * Number(currentProperty.price);
+
+    totalElement.textContent =
+        "Total: ₹" + total.toLocaleString("en-IN") +
+        " for " + nights + " night(s)";
+}
+
+if (checkinInput) {
+    checkinInput.addEventListener("change", function () {
+        if (checkoutInput) {
+            checkoutInput.min = checkinInput.value || today;
+        }
+        updateTotal();
     });
+}
+
+if (checkoutInput) {
+    checkoutInput.addEventListener("change", updateTotal);
+}
 
 
-    checkout.addEventListener("change", calculateTotal);
+// =====================================
+// 3. SUBMIT BOOKING TO DATABASE
+// =====================================
 
-
-    form.addEventListener("submit", function(event) {
-
+if (bookingForm) {
+    bookingForm.addEventListener("submit", async function (event) {
         event.preventDefault();
 
-        const start = new Date(checkin.value + "T00:00:00");
-        const end = new Date(checkout.value + "T00:00:00");
-
-        const guestCount = Number(guests.value);
-
-        if (!checkin.value || !checkout.value || end <= start) {
-            message.textContent = "Please select valid dates.";
+        if (!currentProperty) {
+            bookingMessage.textContent = "Property is still loading.";
             return;
         }
 
-        if (!Number.isInteger(guestCount) || guestCount < 1 || guestCount > 20) {
-            message.textContent = "Please enter 1 to 20 guests.";
+        const checkin = checkinInput.value;
+        const checkout = checkoutInput.value;
+        const guests = Number(guestsInput.value);
+
+        if (!checkin || !checkout || checkout <= checkin) {
+            bookingMessage.textContent =
+                "Please select valid check-in and check-out dates.";
             return;
         }
 
-
-        // Check existing bookings
-
-        const existingBookings = JSON.parse(
-            localStorage.getItem("stayEasyBookings")
-        ) || [];
-
-        const isAlreadyBooked = existingBookings.some(function(existingBooking) {
-
-            return (
-                String(existingBooking.propertyId) === String(property.id) &&
-                checkin.value < existingBooking.checkout &&
-                checkout.value > existingBooking.checkin
-            );
-
-        });
-
-
-        if (isAlreadyBooked) {
-
-            message.textContent =
-                "Sorry! This property is already booked for these dates.";
-
+        if (!Number.isInteger(guests) || guests < 1) {
+            bookingMessage.textContent =
+                "Please enter a valid number of guests.";
             return;
         }
 
+        bookingMessage.textContent = "Processing booking...";
 
-        const nights = (end - start) / (1000 * 60 * 60 * 24);
-        const amount = nights * property.price;
+        try {
+            const response = await fetch(`${API_URL}/bookings`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    property_id: Number(propertyId),
+                    checkin: checkin,
+                    checkout: checkout,
+                    guests: guests
+                })
+            });
 
+            const result = await response.json();
 
-        const booking = {
+            if (!response.ok) {
+                throw new Error(
+                    result.error || "Booking could not be completed."
+                );
+            }
 
-            id: "SE" + Date.now(),
-            propertyId: property.id,
-            propertyName: property.name,
-            location: property.location,
-            checkin: checkin.value,
-            checkout: checkout.value,
-            guests: guestCount,
-            nights: nights,
-            total: amount,
-            status: "Confirmed"
+            bookingMessage.textContent =
+                "Booking successful! Redirecting...";
 
-        };
+            window.location.href =
+                "confirmation.html?id=" + result.id;
 
-
-        let bookings = JSON.parse(
-            localStorage.getItem("stayEasyBookings")
-        ) || [];
-
-        bookings.push(booking);
-
-        localStorage.setItem(
-            "stayEasyBookings",
-            JSON.stringify(bookings)
-        );
-
-        localStorage.setItem(
-            "latestStayEasyBooking",
-            JSON.stringify(booking)
-        );
-
-        window.location.href = "confirmation.html";
-
+        } catch (error) {
+            console.error("Booking error:", error);
+            bookingMessage.textContent = error.message;
+        }
     });
+}
 
 
+// =====================================
+// 4. LOAD PROPERTY REVIEWS
+// =====================================
 
-    // =================================
-    // GUEST REVIEWS AND RATINGS
-    // =================================
+async function loadReviews() {
+    try {
+        const response = await fetch(
+            `${API_URL}/reviews/${propertyId}`
+        );
 
-    const reviewForm = document.querySelector("#review-form");
-    const reviewRating = document.querySelector("#review-rating");
-    const reviewText = document.querySelector("#review-text");
-    const reviewMessage = document.querySelector("#review-message");
+        const result = await response.json();
 
-    const averageRating = document.querySelector("#average-rating");
-    const reviewsList = document.querySelector("#reviews-list");
-
-
-    let allReviews = JSON.parse(
-        localStorage.getItem("stayEasyReviews")
-    ) || [];
-
-
-    // DISPLAY REVIEWS
-
-    function displayReviews() {
-
-        const propertyReviews = allReviews.filter(function(review) {
-
-            return String(review.propertyId) === String(property.id);
-
-        });
+        if (!response.ok) {
+            throw new Error(result.error || "Unable to load reviews.");
+        }
 
         reviewsList.innerHTML = "";
 
-
-        if (propertyReviews.length === 0) {
-
-            averageRating.textContent = "No ratings yet.";
-
+        if (!result.reviews || result.reviews.length === 0) {
+            averageRating.textContent = "No ratings yet";
             reviewsList.textContent =
                 "Be the first to review this property!";
-
             return;
         }
-
-
-        // Calculate average rating
-
-        const totalRating = propertyReviews.reduce(function(total, review) {
-
-            return total + Number(review.rating);
-
-        }, 0);
-
-
-        const average = totalRating / propertyReviews.length;
 
         averageRating.textContent =
-            "⭐ " + average.toFixed(1) +
-            " / 5 (" + propertyReviews.length + " reviews)";
+            "★ " + result.averageRating +
+            " (" + result.totalReviews + " reviews)";
 
+        result.reviews.forEach(function (review) {
+            const card = document.createElement("div");
+            card.className = "review-card";
 
-        // Display individual reviews
+            const name = document.createElement("h3");
+            name.textContent = review.reviewer_name;
 
-        propertyReviews.forEach(function(review) {
-
-            const reviewCard = document.createElement("div");
-
-            reviewCard.classList.add("review-card");
-
-            const rating = document.createElement("h3");
-
-            rating.textContent = "⭐".repeat(Number(review.rating));
+            const rating = document.createElement("p");
+            rating.textContent = "★".repeat(review.rating);
 
             const comment = document.createElement("p");
-
-            comment.textContent = review.comment;
+            comment.textContent = review.review_text || "";
 
             const date = document.createElement("small");
+            date.textContent = new Date(
+                review.created_at
+            ).toLocaleDateString("en-IN");
 
-            date.textContent = "Posted on: " + review.date;
-
-            reviewCard.appendChild(rating);
-            reviewCard.appendChild(comment);
-            reviewCard.appendChild(date);
-
-            reviewsList.appendChild(reviewCard);
-
+            card.append(name, rating, comment, date);
+            reviewsList.appendChild(card);
         });
 
+    } catch (error) {
+        console.error("Review loading error:", error);
+        averageRating.textContent = "Unable to load reviews.";
     }
+}
 
 
-    // SUBMIT REVIEW
+// =====================================
+// 5. SUBMIT A REVIEW
+// =====================================
 
-    reviewForm.addEventListener("submit", function(event) {
+// Add reviewer name field to the existing form.
+// This avoids needing to change host-property.html.
 
+if (reviewForm) {
+    const nameInput = document.createElement("input");
+
+    nameInput.type = "text";
+    nameInput.id = "host-reviewer-name";
+    nameInput.placeholder = "Your name";
+    nameInput.required = true;
+
+    reviewForm.prepend(nameInput);
+
+    reviewForm.addEventListener("submit", async function (event) {
         event.preventDefault();
 
-        const rating = Number(reviewRating.value);
+        const reviewerName = nameInput.value.trim();
+        const rating = Number(
+            document.querySelector("#review-rating").value
+        );
+        const reviewText = document.querySelector("#review-text").value.trim();
 
-        const comment = reviewText.value.trim();
-
-
-        if (!rating || rating < 1 || rating > 5 || !comment) {
-
+        if (!reviewerName || !rating || !reviewText) {
             reviewMessage.textContent =
-                "Please select a rating and write a review.";
-
+                "Please fill in all review fields.";
             return;
         }
 
+        try {
+            reviewMessage.textContent = "Submitting review...";
 
-        const newReview = {
+            const response = await fetch(`${API_URL}/reviews`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    property_id: Number(propertyId),
+                    reviewer_name: reviewerName,
+                    rating: rating,
+                    review_text: reviewText
+                })
+            });
 
-            id: Date.now(),
+            const result = await response.json();
 
-            propertyId: property.id,
+            if (!response.ok) {
+                throw new Error(
+                    result.error || "Review submission failed."
+                );
+            }
 
-            rating: rating,
+            reviewMessage.textContent =
+                "Review submitted successfully!";
 
-            comment: comment,
+            reviewForm.reset();
 
-            date: new Date().toLocaleDateString("en-IN")
+            await loadReviews();
 
-        };
-
-
-        allReviews.push(newReview);
-
-
-        localStorage.setItem(
-            "stayEasyReviews",
-            JSON.stringify(allReviews)
-        );
-
-
-        reviewMessage.textContent =
-            "Your review has been saved successfully! ❤️";
-
-
-        reviewForm.reset();
-
-        displayReviews();
-
-
-        console.log("Saved review:", newReview);
-
+        } catch (error) {
+            console.error("Review submission error:", error);
+            reviewMessage.textContent = error.message;
+        }
     });
-
-    displayReviews();
-
 }
+
+
+// =====================================
+// 6. START PAGE
+// =====================================
+
+if (propertyId) {
+    loadProperty();
+    loadReviews();
+} else {
+    detailsContainer.textContent = "Property ID is missing.";
+}
+
 

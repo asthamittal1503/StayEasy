@@ -49,7 +49,94 @@
 
     <p id="property-description">Property description</p>
 
+<section class="reviews-section">
+
+    <h2>Guest Reviews</h2>
+
+    <p id="reviews-average">No ratings yet</p>
+
+    <div id="reviews-list"></div>
+
+    <h3>Write a Review</h3>
+
+    <form id="review-form">
+
+        <label>Your Name</label>
+        <input
+            type="text"
+            id="reviewer-name"
+            placeholder="Enter your name"
+            required
+        >
+
+        <label>Your Rating</label>
+        <select id="review-rating" required>
+            <option value="">Select rating</option>
+            <option value="5">★★★★★ - Excellent</option>
+            <option value="4">★★★★ - Very Good</option>
+            <option value="3">★★★ - Good</option>
+            <option value="2">★★ - Fair</option>
+            <option value="1">★ - Poor</option>
+        </select>
+
+        <label>Your Review</label>
+        <textarea
+            id="review-text"
+            placeholder="Share your experience..."
+            required
+        ></textarea>
+
+        <button type="submit">Submit Review</button>
+
+    </form>
+
+    <p id="review-message"></p>
+
+</section>
+
     <h2 id="property-price">Price</h2>
+
+    <!-- AVAILABILITY CALENDAR -->
+
+<section class="availability-calendar">
+
+    <h2>Availability Calendar</h2>
+
+    <p class="calendar-legend">
+        <span class="available-dot"></span> Available
+        <span class="booked-dot"></span> Booked
+    </p>
+
+    <div class="calendar-header">
+
+        <button id="previous-month" type="button">
+            &#10094;
+        </button>
+
+        <h3 id="calendar-month">Month Year</h3>
+
+        <button id="next-month" type="button">
+            &#10095;
+        </button>
+
+    </div>
+
+    <div class="calendar-weekdays">
+        <span>Sun</span>
+        <span>Mon</span>
+        <span>Tue</span>
+        <span>Wed</span>
+        <span>Thu</span>
+        <span>Fri</span>
+        <span>Sat</span>
+    </div>
+
+    <div id="calendar-days" class="calendar-days"></div>
+
+    <p id="calendar-message"></p>
+
+</section>
+
     <section class="booking-section">
 
     <h2>Reserve your stay</h2>
@@ -80,9 +167,35 @@
 
     <button onclick="history.back()">Go Back</button>
 
+<!-- FULL SCREEN PHOTO VIEWER -->
+
+<div id="photo-viewer" class="photo-viewer">
+
+    <button id="close-viewer" class="close-viewer">
+        &times;
+    </button>
+
+    <button id="previous-photo" class="photo-navigation">
+        &#10094;
+    </button>
+
+    <img id="viewer-image" src="" alt="Property photo">
+
+    <button id="next-photo" class="photo-navigation">
+        &#10095;
+    </button>
+
+    <p id="photo-counter"></p>
+
+</div>
+
 </main>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-client.js"></script>
+
 <script src="property.js"></script>
+<script src="reviews.js"></script>
 
 </body>
 </html>

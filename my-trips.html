@@ -1,27 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>My Trips | StayEasy</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
 
-    <header>
-        <h1>StayEasy</h1>
-        <a href="index.html">Home</a>
+<body>
+    <header class="navbar">
+
+        <div class="logo">
+            <a href="index.html">StayEasy</a>
+        </div>
+
+        <nav class="nav-right">
+            <a href="host-dashboard.html">Dashboard</a>
+            <a href="index.html">Stays</a>
+            <a href="my-trips.html">My Trips</a>
+        </nav>
+
     </header>
 
     <main class="trips-container">
 
         <h1>My Trips</h1>
 
-        <div id="trips-list"></div>
+        <p>Manage your reservations and upcoming stays.</p>
+
+        <div id="trips-list">
+            <p>Loading your trips...</p>
+        </div>
 
     </main>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-client.js"></script>
     <script src="my-trips.js"></script>
 
 </body>
 </html>
+

@@ -1,48 +1,53 @@
-const loginForm = document.querySelector("#login-form");
 
-// Listen for form submission
-loginForm.addEventListener("submit", function(event) {
+const loginForm = document.querySelector("#login-form");
+const loginMessage = document.querySelector("#login-message");
+
+loginForm.addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
-    // Get entered details
-    const email = document.querySelector("#login-email").value;
+    const email = document.querySelector("#login-email").value.trim();
     const password = document.querySelector("#login-password").value;
 
-    // Get saved account
-    const savedUser = JSON.parse(
-        localStorage.getItem("stayEasyUser")
-    );
+    loginMessage.textContent = "Logging in...";
 
-    // Check whether account exists
-    if (!savedUser) {
+    try {
 
-        document.querySelector("#login-message").textContent =
-            "Please create an account first.";
+        const { data, error } =
+            await supabaseClient.auth.signInWithPassword({
+                email: email,
+                password: password
+            });
 
-        return;
+        if (error) {
+            throw error;
+        }
+
+        const user = data.user;
+
+        // Save basic user details for existing StayEasy pages
+        localStorage.setItem(
+            "stayEasyLoggedInUser",
+            JSON.stringify({
+                name: user.user_metadata.full_name || "",
+                email: user.email
+            })
+        );
+
+        loginMessage.textContent =
+            "Login successful! Welcome to StayEasy ❤️";
+
+        setTimeout(function() {
+            window.location.href = "index.html";
+        }, 1000);
+
+    } catch (error) {
+
+        console.error("Login error:", error);
+
+        loginMessage.textContent = error.message;
+
     }
-if (email === savedUser.email &&
-    password === savedUser.password) {
 
-    // Save login status
-    localStorage.setItem(
-        "stayEasyLoggedInUser",
-        JSON.stringify({
-            name: savedUser.name,
-            email: savedUser.email
-        })
-    );
-
-document.querySelector("#login-message").textContent =
-    "Login successful! Welcome to StayEasy ❤️";
-
-setTimeout(function() {
-    window.location.href = "index.html";}, 1500);
-
-} else {
-
-    document.querySelector("#login-message").textContent =
-        "Incorrect email or password.";
-    } 
 });
+
